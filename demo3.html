@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight AI Avatar Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    /* Avatar body */
+    .avatar {
+      width: 150px;
+      height: 300px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    /* Body */
+    .avatar .body {
+      width: 120px;
+      height: 180px;
+      background-color: #4CAF50;
+      border-radius: 20px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bodyPulse 2s infinite;
+    }
+
+    /* Head */
+    .avatar .head {
+      width: 100px;
+      height: 100px;
+      background-color: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Eyes */
+    .avatar .eye {
+      background-color: #000;
+      border-radius: 50%;
+      width: 12px;
+      height: 12px;
+      position: absolute;
+      top: 35px;
+    }
+
+    .avatar .eye.left { left: 20px; }
+    .avatar .eye.right { right: 20px; }
+
+    /* Mouth */
+    .avatar .smile {
+      width: 40px;
+      height: 8px;
+      background-color: #000;
+      border-radius: 0 0 20px 20px;
+      position: absolute;
+      top: 55px;
+      left: 30px;
+    }
+
+    /* Arms */
+    .avatar .arm {
+      width: 20px;
+      height: 60px;
+      background-color: #4CAF50;
+      border-radius: 10px;
+      position: absolute;
+      top: 130px;
+    }
+
+    .avatar .arm.left {
+      left: -25px;
+      animation: waveLeft 3s infinite alternate;
+    }
+
+    .avatar .arm.right {
+      right: -25px;
+      animation: waveRight 3s infinite alternate;
+    }
+
+    /* Pulse animation for body */
+    @keyframes bodyPulse {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    /* Blinking animation */
+    @keyframes blink {
+      0% { height: 12px; }
+      50% { height: 6px; }
+      100% { height: 12px; }
+    }
+
+    /* Waving arms */
+    @keyframes waveLeft {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(45deg); }
+    }
+
+    @keyframes waveRight {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-45deg); }
+    }
+
+    /* Button Styles */
+    .btn {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #45a049;
+    }
+
+    .message {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      max-width: 80%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="avatar">
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="smile"></div>
+    </div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="body"></div>
+  </div>
+
+  <h1>Welcome to FinSight</h1>
+  <p>Let me help you manage your finances better!</p>
+
+  <div class="message" id="message">Please enter your monthly income and expenses below.</div>
+
+  <div class="input-box">
+    <label for="income">Monthly Income (₹):</label>
+    <input type="number" id="income" placeholder="Enter your income" required><br>
+    <label for="expenses">Monthly Expenses (₹):</label>
+    <input type="number" id="expenses" placeholder="Enter your expenses" required><br>
+  </div>
+
+  <button class="btn" onclick="analyzeFinances()">Analyze Finances</button>
+
+  <div class="message" id="result"></div>
+
+  <script>
+    function analyzeFinances() {
+      const income = parseInt(document.getElementById("income").value);
+      const expenses = parseInt(document.getElementById("expenses").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(income) || isNaN(expenses) || income <= 0 || expenses < 0) {
+        resultDiv.innerHTML = "Please enter valid income and expenses.";
+        return;
+      }
+
+      // AI Analysis: Basic logic to calculate financial health
+      const savings = income - expenses;
+      let healthScore = 0;
+      let suggestion = "";
+
+      if (savings > 0) {
+        healthScore = Math.min(100, (savings / income) * 100);
+        suggestion = "Great job! You're saving money!";
+      } else if (savings < 0) {
+        healthScore = Math.max(0, (savings / income) * 100);
+        suggestion = "You’re spending more than your income. Try cutting back on unnecessary expenses!";
+      } else {
+        healthScore = 50;
+        suggestion = "You're breaking even. Consider saving for the future.";
+      }
+
+      // Display Results
+      resultDiv.innerHTML = `
+        <p>Your Financial Health Score: <span class="score">${healthScore}%</span></p>
+        <p>${suggestion}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>

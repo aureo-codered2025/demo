@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight AI Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: #4CAF50;
+      display: inline-block;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    .message {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      max-width: 80%;
+      margin-top: 20px;
+    }
+
+    .input-box {
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #45a049;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .score {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="avatar"></div>
+  <h1>Welcome to FinSight</h1>
+  <p>Let's analyze your finances and see how you can improve!</p>
+
+  <div class="message" id="message">Please enter your monthly income and expenses below.</div>
+
+  <div class="input-box">
+    <label for="income">Monthly Income (₹):</label>
+    <input type="number" id="income" placeholder="Enter your income" required><br>
+    <label for="expenses">Monthly Expenses (₹):</label>
+    <input type="number" id="expenses" placeholder="Enter your expenses" required><br>
+  </div>
+
+  <button class="btn" onclick="analyzeFinances()">Analyze Finances</button>
+
+  <div class="message" id="result"></div>
+
+  <script>
+    function analyzeFinances() {
+      const income = parseInt(document.getElementById("income").value);
+      const expenses = parseInt(document.getElementById("expenses").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(income) || isNaN(expenses) || income <= 0 || expenses < 0) {
+        resultDiv.innerHTML = "Please enter valid income and expenses.";
+        return;
+      }
+
+      // AI Analysis: Basic logic to calculate financial health
+      const savings = income - expenses;
+      let healthScore = 0;
+      let suggestion = "";
+
+      if (savings > 0) {
+        healthScore = Math.min(100, (savings / income) * 100);
+        suggestion = "Great job! You're saving money!";
+      } else if (savings < 0) {
+        healthScore = Math.max(0, (savings / income) * 100);
+        suggestion = "You’re spending more than your income. Try cutting back on unnecessary expenses!";
+      } else {
+        healthScore = 50;
+        suggestion = "You're breaking even. Consider saving for the future.";
+      }
+
+      // Display Results
+      resultDiv.innerHTML = `
+        <p>Your Financial Health Score: <span class="score">${healthScore}%</span></p>
+        <p>${suggestion}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
